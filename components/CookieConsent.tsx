@@ -88,15 +88,15 @@ export default function CookieConsent() {
         {formal ? (
           <>
             Usamos o essencial para o site funcionar. Se aceitar, usamos também
-            o Meta Pixel e o Google Analytics para medir visitas e anúncios e
-            para mostrar os nossos anúncios a quem já nos visitou. Pode mudar de
+            o Meta Pixel, o Google Analytics e o Google Ads para medir visitas e
+            anúncios e para mostrar os nossos anúncios a quem já nos visitou. Pode mudar de
             ideias quando quiser, na secção Cookies da política de privacidade.{" "}
           </>
         ) : (
           <>
             Usamos o essencial para o site funcionar. Se aceitares, usamos também o
-            Meta Pixel e o Google Analytics para medir visitas e anúncios e para
-            mostrar os nossos anúncios a quem já nos visitou. Podes mudar de ideias
+            Meta Pixel, o Google Analytics e o Google Ads para medir visitas e
+            anúncios e para mostrar os nossos anúncios a quem já nos visitou. Podes mudar de ideias
             quando quiseres em «Definições de cookies», no rodapé.{" "}
           </>
         )}

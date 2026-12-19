@@ -21,7 +21,7 @@ export const LEGAL = {
   supervisoryAuthority: "Comissão Nacional de Proteção de Dados (CNPD), www.cnpd.pt",
   lastUpdated: "18 de novembro de 2026",
   // A privacidade muda mais vezes do que os termos; tem a sua própria data.
-  privacyUpdated: "18 de novembro de 2026",
+  privacyUpdated: "19 de dezembro de 2026",
 } as const;
 
 // Subprocessadores / destinatários dos dados (transparência RGPD art. 13 + Meta Platform Terms).

@@ -13,7 +13,8 @@
 
 export type Escolha = "aceite" | "recusado";
 
-export const CONSENT_COOKIE = "pardus_consent";
+// v2 (19/12/2026): entrou a medição do Google Ads, por isso toda a gente escolhe outra vez.
+export const CONSENT_COOKIE = "pardus_consent_v2";
 
 /** Seis meses. Depois disso o aviso volta a aparecer. */
 const DURACAO_S = 60 * 60 * 24 * 182;
