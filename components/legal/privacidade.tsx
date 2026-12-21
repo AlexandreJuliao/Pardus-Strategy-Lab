@@ -327,6 +327,14 @@ export const SECCOES_PRIVACIDADE: LegalSection[] = [
             de visitas. Cookies <code>_ga</code> e <code>_ga_…</code>, durante 2
             anos.
           </li>
+          <li>
+            <strong>Google Ads</strong> (Google Ireland): medir que anúncios do
+            Google trazem clientes. Não usa cookies no teu navegador: se
+            chegaste por um anúncio Google, o identificador do clique
+            (<code>gclid</code>) segue com o teu pedido e, quando o contacto
+            avança (reunião, proposta ou cliente), comunicamos ao Google Ads
+            esse identificador e a data. Nunca o teu nome, email ou telemóvel.
+          </li>
         </ul>
         <p>
           Se não aceitares, nenhuma destas ferramentas é carregada no teu
@@ -371,7 +379,7 @@ export const SECCOES_PRIVACIDADE: LegalSection[] = [
         </p>
         <p>
           A tua escolha fica guardada num cookie essencial,{" "}
-          <code>pardus_consent</code>, durante 6 meses; depois disso voltamos a
+          <code>pardus_consent_v2</code>, durante 6 meses; depois disso voltamos a
           perguntar. Podes mudar a tua escolha a qualquer momento em
           «Definições de cookies», no rodapé, ou{" "}
           <CookieSettingsButton className="text-gold underline underline-offset-2 hover:text-gold-bright">

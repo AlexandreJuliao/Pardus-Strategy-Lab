@@ -106,6 +106,12 @@ export async function POST(req: Request) {
   // Hora do servidor e não do browser: o relógio de quem preenche pode estar errado.
   const recebidoEm = new Date().toISOString();
 
+  // A escolha do aviso de cookies. Com um clique de anúncio Google, segue para o
+  // CRM: o office só manda a conversão ao Google Ads a quem aceitou.
+  const cookies = req.headers.get("cookie") ?? "";
+  const consentiu = escolhaNoPedido(cookies) === "aceite";
+  const cliqueGoogle = !!(atribuicao.gclid || atribuicao.gbraid || atribuicao.wbraid);
+
   // Entrega em DOIS sítios em paralelo: (1) webhook n8n → Google Sheets + email (fluxo
   // antigo), (2) caixa de Leads do Pardus OS. O envio tem sucesso se PELO MENOS UM
   // recebeu — assim a lead nunca se perde por um dos destinos estar em baixo. Cada
@@ -143,6 +149,7 @@ export async function POST(req: Request) {
         budget: payload.budget || null,
         origem: payload.origem || "Website",
         ...atribuicao,
+        ...(cliqueGoogle ? { consentimento_anuncios: consentiu } : {}),
         recebidoEm,
       },
     }),
@@ -157,10 +164,8 @@ export async function POST(req: Request) {
   // Os cookies _fbp/_fbc são do Pixel e só seguem para a Meta se a pessoa tiver
   // aceitado no aviso de cookies. Sem isso podiam ainda estar no browser (de
   // uma visita antiga, antes de o aviso existir) e não podem ser usados.
-  const cookies = req.headers.get("cookie") ?? "";
   const cookie = (nome: string) =>
     cookies.match(new RegExp(`(?:^|;\\s*)${nome}=([^;]+)`))?.[1];
-  const consentiu = escolhaNoPedido(cookies) === "aceite";
 
   const toMeta = sendLeadToMeta({
     eventId: s(data.eventId, 100) || crypto.randomUUID(),
