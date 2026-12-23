@@ -11,7 +11,7 @@ import { useEffect, useRef } from "react";
  * se for um renderizador sem rAF, fica simplesmente lá, legível.
  *
  * `as="mask"` corta pela caixa: as linhas sobem de dentro de uma máscara, que
- * é o gesto de revelação dos sites que o Julian mandou como referência.
+ * é o gesto de revelação dos sites que o Alexandre mandou como referência.
  */
 export default function Reveal({
   children,
