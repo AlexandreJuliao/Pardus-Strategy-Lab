@@ -1,7 +1,7 @@
 /** Perfis por função: quem vê o quê. Os interruptores dizem tudo. */
 const MODULOS = ["Pedidos", "Agenda", "Obras", "Faturação", "Números"];
 const PERFIS: { nome: string; quem: string; ve: boolean[] }[] = [
-  { nome: "Gestão", quem: "Julian, Tomás", ve: [true, true, true, true, true] },
+  { nome: "Gestão", quem: "Alexandre, Tomás", ve: [true, true, true, true, true] },
   { nome: "Equipa de rua", quem: "Rita, Pedro, +3", ve: [true, true, true, false, false] },
   { nome: "Contabilidade", quem: "gabinete externo", ve: [false, false, false, true, true] },
 ];
